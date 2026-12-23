@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Projects — ElectroQuest</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="circuit-bg"></div>
+  <div class="page-loader" id="pageLoader"><div class="spinner"></div><span class="text-muted">Loading saved projects...</span></div>
+
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="sidebarOpenBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="topbar-title">My Projects</span>
+        </div>
+        <div class="topbar-right">
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer">
+            Import JSON
+            <input type="file" id="importProjInput" accept=".json" hidden />
+          </label>
+          <a href="practice-lab.html" class="btn btn-primary btn-sm">+ New 3D Circuit</a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div id="draftBanner" class="alert alert-info hidden" style="margin-bottom:20px;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <span id="draftBannerText">Unfinished draft recovered from IndexedDB.</span>
+          <a href="practice-lab.html?restore=1" class="btn btn-primary btn-sm">Resume Draft</a>
+        </div>
+
+        <div class="search-row" style="margin-bottom:20px">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+            <input id="projSearch" class="input" type="search" placeholder="Search saved projects or experiments..." />
+          </div>
+          <select id="projFilterStatus" class="select" style="max-width:190px">
+            <option value="All">All Statuses</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="glass-card panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Project Name</th>
+                  <th>Experiment / Type</th>
+                  <th>Status</th>
+                  <th>Storage</th>
+                  <th>Last Modified</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="projectsTableBody"></tbody>
+            </table>
+          </div>
+          <div id="projectsEmpty" class="empty-state hidden">
+            <h4>No saved projects yet</h4>
+            <p style="font-size:0.88rem;margin-bottom:16px">Build a circuit in the 3D Practice Lab or design a chip in the IC Design Lab and click Save.</p>
+            <a href="practice-lab.html" class="btn btn-primary btn-sm">Launch 3D Practice Lab</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/projects.js"></script>
+</body>
+</html>

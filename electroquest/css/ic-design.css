@@ -1,0 +1,239 @@
+/* =====================================================================
+   ElectroQuest — IC Design & Virtual Silicon Fabrication Lab Styles
+   ===================================================================== */
+
+.ic-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.ic-tab-btn {
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(11, 22, 44, 0.78);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ic-tab-btn.active {
+  background: var(--grad-primary);
+  color: #041020;
+  border-color: transparent;
+}
+
+.ic-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr 290px;
+  gap: 16px;
+  min-height: 540px;
+}
+
+.gate-palette {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: rgba(4, 9, 20, 0.72);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.gate-btn:hover {
+  border-color: var(--cyan);
+  background: rgba(0, 229, 255, 0.1);
+}
+.gate-btn span.mono { font-size: 0.7rem; color: var(--cyan); }
+
+/* Digital Canvas */
+.ic-canvas-wrap {
+  position: relative;
+  border-radius: 16px;
+  background:
+    radial-gradient(rgba(0, 229, 255, 0.12) 1px, transparent 1px),
+    #040c1a;
+  background-size: 24px 24px;
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  overflow: hidden;
+  min-height: 520px;
+}
+.ic-wire-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.ic-node {
+  position: absolute;
+  min-width: 96px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(11, 24, 48, 0.94);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  z-index: 3;
+  cursor: move;
+  user-select: none;
+  text-align: center;
+}
+.ic-node.high {
+  border-color: var(--cyan);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+}
+.ic-node-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.ic-node-sub {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.ic-node-del {
+  position: absolute;
+  top: -8px; right: -8px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 63, 94, 0.5);
+  background: #1f0a14;
+  color: #fda4af;
+  font-size: 0.65rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ic-pin {
+  position: absolute;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 2px solid #94a3b8;
+  cursor: crosshair;
+  z-index: 5;
+  transition: transform 0.14s, background 0.14s;
+}
+.ic-pin:hover, .ic-pin.active {
+  transform: scale(1.3);
+  border-color: var(--cyan);
+  background: var(--cyan);
+}
+.ic-pin.high {
+  background: var(--cyan);
+  border-color: #fff;
+  box-shadow: 0 0 8px var(--cyan);
+}
+.ic-toggle {
+  margin-top: 5px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(4, 9, 20, 0.8);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.ic-toggle.on {
+  background: rgba(0, 229, 255, 0.22);
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+/* Truth Table */
+.truth-panel { padding: 14px; overflow-y: auto; max-height: 540px; }
+.truth-panel table { font-family: var(--font-mono); font-size: 0.76rem; }
+.truth-panel td.bit-1 { color: var(--cyan); font-weight: 700; }
+.truth-panel td.bit-0 { color: var(--text-muted); }
+
+/* Fabrication Stepper */
+.fab-stepper {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.fab-step-btn {
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: rgba(11, 22, 44, 0.8);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.fab-step-btn.active {
+  background: rgba(0, 229, 255, 0.16);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.fab-stage-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  align-items: start;
+}
+.fab-visual {
+  padding: 20px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+#chip3dWrap {
+  width: 100%;
+  height: 320px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #102446, #040914);
+}
+.layer-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.layer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  background: rgba(4, 9, 20, 0.7);
+  cursor: pointer;
+}
+.layer-swatch { width: 10px; height: 10px; border-radius: 3px; }
+
+@media (max-width: 1120px) {
+  .ic-grid { grid-template-columns: 1fr; }
+  .fab-stepper { grid-template-columns: repeat(4, 1fr); }
+  .fab-stage-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .fab-stepper { grid-template-columns: repeat(2, 1fr); }
+}

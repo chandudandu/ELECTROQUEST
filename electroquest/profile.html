@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Settings — ElectroQuest</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="circuit-bg"></div>
+  <div class="page-loader" id="pageLoader"><div class="spinner"></div><span class="text-muted">Loading profile...</span></div>
+
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="sidebarOpenBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="topbar-title">Account Settings</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-danger btn-sm" id="logoutTopBtn">Logout</button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="settings-grid">
+          <div class="glass-card profile-card">
+            <div id="profileAvatarHost"></div>
+            <h3 id="profileDisplayName" style="font-size:1.28rem">Student</h3>
+            <p class="text-muted" style="font-size:0.86rem;margin:4px 0 14px" id="profileEmail">—</p>
+            <span class="badge badge-cyan" id="profileDeptBadge">ECE</span>
+            <div style="margin-top:22px;text-align:left;display:grid;gap:10px;font-size:0.83rem;color:var(--text-secondary)">
+              <div style="display:flex;justify-content:space-between"><span>Auth Provider</span><span class="mono text-cyan" id="authProviderText">Firebase</span></div>
+              <div style="display:flex;justify-content:space-between"><span>User ID</span><span class="mono" id="uidShort" style="font-size:0.74rem">—</span></div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetPassBtn" style="width:100%;margin-top:22px">
+              Send Password Reset Email
+            </button>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <form class="glass-card panel" id="profileForm" style="display:flex;flex-direction:column;gap:16px">
+              <div class="panel-header" style="margin-bottom:4px">
+                <h3>Student Profile Details</h3>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="inpName">Full Name</label>
+                  <input id="inpName" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="inpDept">Department / Branch</label>
+                  <select id="inpDept" class="select">
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="EE">Electrical Engineering</option>
+                    <option value="EIE">EIE</option>
+                    <option value="CSE/IoT">CSE / IoT</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="inpCollege">College / University</label>
+                  <input id="inpCollege" class="input" placeholder="e.g., NIT / Engineering College" />
+                </div>
+                <div class="field">
+                  <label for="inpYear">Year of Study</label>
+                  <select id="inpYear" class="select">
+                    <option value="">Select Year</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                    <option value="PG / Researcher">PG / Researcher</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="inpPhoto">Profile Picture URL (optional)</label>
+                <input id="inpPhoto" class="input" type="url" placeholder="https://..." />
+              </div>
+              <div style="display:flex;justify-content:flex-end">
+                <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile Changes</button>
+              </div>
+            </form>
+
+            <div class="glass-card panel">
+              <div class="panel-header">
+                <h3>Local Recovery &amp; Cloud Sync</h3>
+                <span class="badge badge-emerald">IndexedDB Active</span>
+              </div>
+              <p class="text-muted" style="font-size:0.88rem;margin-bottom:16px">
+                ElectroQuest automatically stores unfinished 3D lab layouts and IC designs in your browser's IndexedDB and syncs them with Firestore while you are signed in. Clearing local cache does <strong>not</strong> delete your cloud projects.
+              </p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <button type="button" class="btn btn-danger btn-sm" id="clearLocalCacheBtn">Clear Local IndexedDB Cache</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="resetFbConfigBtn">Change Firebase Project</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

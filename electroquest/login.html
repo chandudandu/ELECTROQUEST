@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In / Register — ElectroQuest</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="circuit-bg"></div>
+
+  <div class="auth-page">
+    <!-- Left Visual Panel -->
+    <div class="auth-visual">
+      <div>
+        <a href="index.html" class="brand">
+          <img src="assets/icons/logo.svg" alt="ElectroQuest" />
+          <span>ElectroQuest</span>
+        </a>
+        <h1 style="font-size:2.35rem;margin-top:42px;margin-bottom:14px">
+          Your Personal <span class="text-gradient">Virtual Electronics Lab</span>
+        </h1>
+        <p class="text-muted" style="max-width:460px">
+          Sign in with your student account to access the protected dashboard, save 3D breadboard circuits, record experiment history, and sync IC designs securely via Firebase.
+        </p>
+        <div class="auth-visual-img">
+          <img src="assets/images/hero-lab.jpg" alt="ElectroQuest 3D Workbench" />
+        </div>
+      </div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:0.82rem;color:var(--text-secondary)">
+        <span>&#10003; Never stores passwords in DB</span>
+        <span>&#10003; Per-user Firestore security rules</span>
+        <span>&#10003; IndexedDB crash recovery</span>
+      </div>
+    </div>
+
+    <!-- Right Auth Form Panel -->
+    <div class="auth-panel">
+      <div class="glass-card auth-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <h2 style="font-size:1.55rem">Welcome Back</h2>
+            <p class="text-muted" style="font-size:0.86rem">Authenticate to access your student workspace</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="openFirebaseConfigBtn" title="Configure Firebase Project">
+            Firebase Setup
+          </button>
+        </div>
+
+        <div id="authNotice" class="alert alert-warn hidden" style="margin-top:16px"></div>
+        <div id="authError" class="alert alert-error hidden" style="margin-top:14px"></div>
+        <div id="authSuccess" class="alert alert-success hidden" style="margin-top:14px"></div>
+
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" data-tab="login" type="button">Sign In</button>
+          <button class="auth-tab" data-tab="register" type="button">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" style="display:flex;flex-direction:column;gap:15px">
+          <div class="field">
+            <label for="loginEmail">Student Email</label>
+            <input id="loginEmail" type="email" class="input" placeholder="you@college.edu" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <label for="loginPassword">Password</label>
+              <button type="button" id="forgotBtn" style="background:none;border:none;color:var(--cyan);font-size:0.78rem;cursor:pointer">Forgot password?</button>
+            </div>
+            <input id="loginPassword" type="password" class="input" placeholder="Enter your password" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width:100%;margin-top:4px">
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+          <div class="field">
+            <label for="regName">Full Name</label>
+            <input id="regName" type="text" class="input" placeholder="e.g., Arjun Kumar" required />
+          </div>
+          <div class="field">
+            <label for="regDept">Department / Branch</label>
+            <select id="regDept" class="select">
+              <option value="ECE">Electronics &amp; Communication (ECE)</option>
+              <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+              <option value="EE">Electrical Engineering (EE)</option>
+              <option value="EIE">Electronics &amp; Instrumentation (EIE)</option>
+              <option value="CSE/IoT">CSE / Embedded &amp; IoT</option>
+              <option value="Other">Other Electronics Learner</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="regEmail">Student Email</label>
+            <input id="regEmail" type="email" class="input" placeholder="you@college.edu" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="regPassword">Password (min. 6 characters)</label>
+            <input id="regPassword" type="password" class="input" placeholder="Create a strong password" minlength="6" required autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="registerSubmitBtn" style="width:100%;margin-top:4px">
+            Create Student Account
+          </button>
+        </form>
+
+        <div class="divider">or continue with</div>
+
+        <button type="button" class="btn btn-secondary" id="googleBtn" style="width:100%">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#EA4335" d="M12 5.4c1.6 0 3 .55 4.1 1.6l3.1-3.1C17.3 2.1 14.9 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.4 8.8 5.4 12 5.4z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.5l3.6 2.8c2.2-2 3.8-5 3.8-8.5z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.8-.4-2.8s.1-2 .4-2.8L1.6 6.4C.6 8.1 0 10 0 12s.6 3.9 1.6 5.6l3.7-2.8z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-2.9l-3.6-2.8c-1.1.7-2.5 1.2-4.4 1.2-3.2 0-5.8-2-6.7-4.8l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/></svg>
+          Sign in with Google
+        </button>
+
+        <div style="text-align:center;margin-top:20px;font-size:0.82rem;color:var(--text-secondary)">
+          Want to preview the library first?
+          <a href="components.html" style="color:var(--cyan);font-weight:500">Browse Components</a> &bull;
+          <a href="practice-lab.html" style="color:var(--cyan);font-weight:500">Open 3D Lab (Local)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Configuration Modal -->
+  <div class="modal-backdrop" id="firebaseModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3>Configure Firebase Project</h3>
+          <p class="text-muted" style="font-size:0.8rem">Connect your real Firebase Auth &amp; Firestore backend</p>
+        </div>
+        <button class="btn-icon btn-ghost" id="closeFirebaseModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:14px">
+        <div class="alert alert-info">
+          Paste your Web App config from <strong>Firebase Console → Project Settings → Your apps</strong> (or edit <span class="mono">js/firebase-config.js</span> directly). Enable Email/Password &amp; Google Sign-In and publish <span class="mono">firestore.rules</span>.
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label>apiKey *</label><input id="fbApiKey" class="input mono" placeholder="AIzaSy..." /></div>
+          <div class="field"><label>authDomain *</label><input id="fbAuthDomain" class="input mono" placeholder="my-app.firebaseapp.com" /></div>
+          <div class="field"><label>projectId *</label><input id="fbProjectId" class="input mono" placeholder="my-electroquest-app" /></div>
+          <div class="field"><label>appId *</label><input id="fbAppId" class="input mono" placeholder="1:123456:web:abcdef" /></div>
+          <div class="field"><label>storageBucket</label><input id="fbStorageBucket" class="input mono" placeholder="my-app.appspot.com" /></div>
+          <div class="field"><label>messagingSenderId</label><input id="fbSenderId" class="input mono" placeholder="1234567890" /></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger btn-sm" id="clearFbConfigBtn">Reset</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="cancelFbConfigBtn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="saveFbConfigBtn">Save &amp; Connect Firebase</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      isFirebaseConfigured,
+      getActiveFirebaseConfig,
+      saveRuntimeFirebaseConfig,
+      clearRuntimeFirebaseConfig
+    } from './js/firebase-config.js';
+    import {
+      loginWithEmail,
+      registerWithEmail,
+      loginWithGoogle,
+      sendPasswordReset,
+      getAuthState
+    } from './js/auth.js';
+    import { showToast } from './js/app.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const redirectTarget = params.get('redirect') || 'dashboard.html';
+    const initialTab = params.get('tab') === 'register' ? 'register' : 'login';
+
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const noticeEl = document.getElementById('authNotice');
+    const errorEl = document.getElementById('authError');
+    const successEl = document.getElementById('authSuccess');
+
+    const showMsg = (el, text) => {
+      errorEl.classList.add('hidden');
+      successEl.classList.add('hidden');
+      if (text) {
+        el.textContent = text;
+        el.classList.remove('hidden');
+      }
+    };
+
+    const setTab = (tab) => {
+      document.querySelectorAll('.auth-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      loginForm.classList.toggle('hidden', tab !== 'login');
+      registerForm.classList.toggle('hidden', tab !== 'register');
+      showMsg(errorEl, '');
+    };
+    document.querySelectorAll('.auth-tab').forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+    setTab(initialTab);
+
+    // Check Firebase configuration status honestly
+    function refreshFirebaseNotice() {
+      if (!isFirebaseConfigured()) {
+        noticeEl.innerHTML = `<strong>Firebase Setup Required:</strong> ElectroQuest uses real Firebase Authentication &amp; Firestore (no fake login). Click <strong>Firebase Setup</strong> above to connect your Firebase project, or follow <span class="mono">README.md</span>.`;
+        noticeEl.classList.remove('hidden');
+      } else {
+        noticeEl.classList.add('hidden');
+      }
+    }
+    refreshFirebaseNotice();
+
+    if (params.get('reason') === 'auth_required') {
+      showMsg(errorEl, 'Please sign in to access your protected dashboard and saved projects.');
+    }
+
+    // Redirect immediately if already authenticated
+    getAuthState().then((state) => {
+      if (state.configured && state.user) {
+        window.location.replace(redirectTarget);
+      }
+    });
+
+    // Email Login
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      try {
+        await loginWithEmail({
+          email: document.getElementById('loginEmail').value,
+          password: document.getElementById('loginPassword').value
+        });
+        showToast('Signed in successfully!', 'success');
+        window.location.href = redirectTarget;
+      } catch (err) {
+        showMsg(errorEl, err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Dashboard';
+      }
+    });
+
+    // Register
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('registerSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+      try {
+        await registerWithEmail({
+          name: document.getElementById('regName').value,
+          department: document.getElementById('regDept').value,
+          email: document.getElementById('regEmail').value,
+          password: document.getElementById('regPassword').value
+        });
+        showToast('Student account created!', 'success');
+        window.location.href = redirectTarget;
+      } catch (err) {
+        showMsg(errorEl, err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create Student Account';
+      }
+    });
+
+    // Google Sign-In
+    document.getElementById('googleBtn').addEventListener('click', async () => {
+      try {
+        await loginWithGoogle();
+        showToast('Signed in with Google!', 'success');
+        window.location.href = redirectTarget;
+      } catch (err) {
+        showMsg(errorEl, err.message);
+      }
+    });
+
+    // Forgot Password
+    document.getElementById('forgotBtn').addEventListener('click', async () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email) {
+        showMsg(errorEl, 'Enter your email address in the Email box first, then click Forgot password.');
+        return;
+      }
+      try {
+        await sendPasswordReset(email);
+        showMsg(successEl, `Password reset link sent to ${email}. Check your inbox or spam folder.`);
+      } catch (err) {
+        showMsg(errorEl, err.message);
+      }
+    });
+
+    // Firebase Config Modal
+    const modal = document.getElementById('firebaseModal');
+    const openModal = () => {
+      const cfg = getActiveFirebaseConfig();
+      document.getElementById('fbApiKey').value = cfg.apiKey?.includes('YOUR_') ? '' : (cfg.apiKey || '');
+      document.getElementById('fbAuthDomain').value = cfg.authDomain?.includes('YOUR_') ? '' : (cfg.authDomain || '');
+      document.getElementById('fbProjectId').value = cfg.projectId?.includes('YOUR_') ? '' : (cfg.projectId || '');
+      document.getElementById('fbAppId').value = cfg.appId?.includes('YOUR_') ? '' : (cfg.appId || '');
+      document.getElementById('fbStorageBucket').value = cfg.storageBucket?.includes('YOUR_') ? '' : (cfg.storageBucket || '');
+      document.getElementById('fbSenderId').value = cfg.messagingSenderId?.includes('YOUR_') ? '' : (cfg.messagingSenderId || '');
+      modal.classList.add('open');
+    };
+    const closeModal = () => modal.classList.remove('open');
+
+    document.getElementById('openFirebaseConfigBtn').addEventListener('click', openModal);
+    document.getElementById('closeFirebaseModal').addEventListener('click', closeModal);
+    document.getElementById('cancelFbConfigBtn').addEventListener('click', closeModal);
+    document.getElementById('saveFbConfigBtn').addEventListener('click', () => {
+      try {
+        saveRuntimeFirebaseConfig({
+          apiKey: document.getElementById('fbApiKey').value,
+          authDomain: document.getElementById('fbAuthDomain').value,
+          projectId: document.getElementById('fbProjectId').value,
+          appId: document.getElementById('fbAppId').value,
+          storageBucket: document.getElementById('fbStorageBucket').value,
+          messagingSenderId: document.getElementById('fbSenderId').value
+        });
+        showToast('Firebase config saved! Reloading...', 'success');
+        setTimeout(() => window.location.reload(), 600);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+    document.getElementById('clearFbConfigBtn').addEventListener('click', () => {
+      clearRuntimeFirebaseConfig();
+      showToast('Runtime Firebase config cleared.', 'info');
+      setTimeout(() => window.location.reload(), 400);
+    });
+  </script>
+</body>
+</html>

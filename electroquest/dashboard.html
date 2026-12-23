@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — ElectroQuest</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="circuit-bg"></div>
+  <div class="page-loader" id="pageLoader">
+    <div class="spinner"></div>
+    <span class="text-muted" style="font-size:0.88rem">Verifying student session...</span>
+  </div>
+
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="sidebarOpenBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="topbar-title">Student Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <span class="sync-pill" id="dashSyncPill"><span class="sync-dot"></span><span class="sync-text">Cloud synced</span></span>
+          <a href="practice-lab.html" class="btn btn-primary btn-sm">Launch 3D Lab</a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- Welcome Banner -->
+        <section class="welcome-banner fade-up">
+          <div>
+            <span class="badge badge-cyan" style="margin-bottom:8px" id="deptBadge">Electronics Engineering</span>
+            <h1 id="welcomeHeading">Welcome back, Student</h1>
+            <p>Track your practical lab progress, continue unfinished 3D circuits, and explore authentic electronic components.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div id="welcomeAvatar"></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a href="experiments.html" class="btn btn-secondary btn-sm">Browse Experiments</a>
+              <a href="ic-design.html" class="btn btn-outline btn-sm">IC Design Lab</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stats Cards -->
+        <section class="stats-grid">
+          <div class="glass-card stat-card interactive">
+            <div>
+              <div class="stat-label">Components Explored</div>
+              <div class="stat-value text-cyan" id="statComponents">0</div>
+              <div class="stat-hint">of 29 categories</div>
+            </div>
+            <div class="stat-icon cyan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+            </div>
+          </div>
+          <div class="glass-card stat-card interactive">
+            <div>
+              <div class="stat-label">Experiments Completed</div>
+              <div class="stat-value text-emerald" id="statCompleted">0</div>
+              <div class="stat-hint">of 20 practicals</div>
+            </div>
+            <div class="stat-icon emerald">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <div class="glass-card stat-card interactive">
+            <div>
+              <div class="stat-label">Saved Projects</div>
+              <div class="stat-value text-blue" id="statProjects">0</div>
+              <div class="stat-hint">Cloud + local circuits</div>
+            </div>
+            <div class="stat-icon blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+            </div>
+          </div>
+          <div class="glass-card stat-card interactive">
+            <div>
+              <div class="stat-label">Pending Experiments</div>
+              <div class="stat-value text-amber" id="statPending">20</div>
+              <div class="stat-hint">Ready to practice</div>
+            </div>
+            <div class="stat-icon amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Navigation Cards -->
+        <section class="quick-nav-grid">
+          <a href="components.html" class="glass-card quick-card interactive">
+            <span class="badge badge-cyan" style="align-self:flex-start">Library</span>
+            <h4>Components Library</h4>
+            <p>29 categories with real photos, SVG symbols &amp; pinouts.</p>
+          </a>
+          <a href="practice-lab.html" class="glass-card quick-card interactive">
+            <span class="badge badge-blue" style="align-self:flex-start">Three.js</span>
+            <h4>3D Practice Lab</h4>
+            <p>Build &amp; simulate breadboard circuits with live wires.</p>
+          </a>
+          <a href="ic-design.html" class="glass-card quick-card interactive">
+            <span class="badge badge-violet" style="align-self:flex-start">VLSI</span>
+            <h4>IC Design &amp; Fab Lab</h4>
+            <p>Logic gates, truth tables &amp; virtual silicon wafer process.</p>
+          </a>
+          <a href="projects.html" class="glass-card quick-card interactive">
+            <span class="badge badge-emerald" style="align-self:flex-start">Saved</span>
+            <h4>My Projects</h4>
+            <p>Resume, export, or manage your saved circuits &amp; drafts.</p>
+          </a>
+        </section>
+
+        <!-- Continue Learning + Progress Chart -->
+        <section class="dash-grid">
+          <div class="glass-card panel">
+            <div class="panel-header">
+              <h3>Continue Learning &amp; Draft Recovery</h3>
+              <a href="experiments.html" class="text-cyan" style="font-size:0.82rem">View all →</a>
+            </div>
+            <div id="continueContainer" class="list-stack"></div>
+          </div>
+
+          <div class="glass-card panel">
+            <div class="panel-header">
+              <h3>Curriculum Progress</h3>
+              <span class="mono text-cyan" style="font-size:0.82rem" id="progressPctLabel">0%</span>
+            </div>
+            <div style="height:210px;position:relative">
+              <canvas id="progressChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recently Opened + Recommended Experiments -->
+        <section class="dash-grid">
+          <div class="glass-card panel">
+            <div class="panel-header">
+              <h3>Recently Opened Experiments</h3>
+              <a href="history.html" class="text-cyan" style="font-size:0.82rem">History →</a>
+            </div>
+            <div id="recentList" class="list-stack"></div>
+          </div>
+
+          <div class="glass-card panel">
+            <div class="panel-header">
+              <h3>Recommended Next Experiments</h3>
+              <span class="badge badge-blue">Smart Path</span>
+            </div>
+            <div id="recommendedList" class="list-stack"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Virtual Electronics Practice Lab — ElectroQuest</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/lab.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="lab-body">
+  <!-- Top Lab Header -->
+  <header class="lab-header">
+    <div class="lab-header-left">
+      <a href="dashboard.html" class="btn btn-ghost btn-sm" title="Back to Dashboard">← Back</a>
+      <a href="index.html" class="brand" style="font-size:1.02rem">
+        <img src="assets/icons/logo.svg" alt="ElectroQuest" style="width:26px;height:26px" />
+        <span>3D Lab</span>
+      </a>
+      <select id="labExpSelector" class="select lab-exp-select" title="Load Experiment">
+        <option value="">Free Sandbox Mode</option>
+      </select>
+    </div>
+
+    <div class="lab-header-center">
+      <div class="mode-group" role="group" aria-label="Interaction mode">
+        <button class="mode-btn active" data-mode="select" title="Select & Move Components">⤢ Move</button>
+        <button class="mode-btn" data-mode="wire" title="Connect Wires Terminal-to-Terminal">⤳ Wire</button>
+        <button class="mode-btn" data-mode="delete" title="Click Component or Wire to Delete">✕ Delete</button>
+      </div>
+    </div>
+
+    <div class="lab-header-right">
+      <button class="btn btn-secondary btn-sm hidden" id="mobileLeftToggle">Parts</button>
+      <button class="btn btn-secondary btn-sm hidden" id="mobileRightToggle">Scope</button>
+      <span class="sync-pill local" id="autosavePill"><span class="sync-dot"></span><span class="sync-text">Autosave ready</span></span>
+      <a href="login.html" class="btn btn-outline btn-sm" id="labAuthBtn">Sign In</a>
+    </div>
+  </header>
+
+  <!-- 3-Column Lab Workspace -->
+  <main class="lab-workspace">
+    <!-- Left Panel: Component Palette -->
+    <aside class="lab-panel" id="leftPanel">
+      <div class="lab-panel-header">
+        <h4>Components</h4>
+        <span class="mono text-muted" style="font-size:0.68rem">Drag / Click</span>
+      </div>
+      <div class="lab-panel-scroll">
+        <input id="paletteSearch" class="input" type="search" placeholder="Search parts..." style="padding:8px 11px;font-size:0.8rem" />
+        <div class="palette-grid" id="paletteGrid"></div>
+
+        <div class="guide-box" id="selectedInfoBox">
+          <div style="font-size:0.7rem;text-transform:uppercase;color:var(--cyan);font-family:var(--font-mono);margin-bottom:4px">Component Info</div>
+          <div id="selectedInfoContent" class="text-muted" style="font-size:0.77rem">
+            Drag or click any component to place it on the wooden workbench. Click terminals in <strong>Wire</strong> mode to route real jumper wires.
+          </div>
+        </div>
+
+        <div class="guide-box">
+          <div style="font-size:0.7rem;text-transform:uppercase;color:var(--cyan);font-family:var(--font-mono);margin-bottom:6px">
+            Active Wires (<span id="wireCountText">0</span>)
+          </div>
+          <div class="wire-list" id="wireListEl">
+            <span class="text-muted" style="font-size:0.74rem">No wires connected yet.</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center 3D Viewport -->
+    <section class="lab-viewport" id="viewportWrap">
+      <canvas id="labCanvas"></canvas>
+
+      <div class="viewport-hud-top">
+        <div class="hud-pill" id="hudStatusPill">
+          <span class="sync-dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan)"></span>
+          <span id="hudMessage">Left-drag to orbit &bull; Scroll to zoom &bull; Right-drag to pan</span>
+        </div>
+        <div class="hud-pill" id="hudRecoveryPill" style="display:none;border-color:rgba(245,158,11,0.5)">
+          <span style="color:#fcd34d">Draft found!</span>
+          <button class="btn btn-primary btn-sm" id="restoreDraftBtn" style="padding:3px 9px;font-size:0.72rem">Restore</button>
+          <button class="btn btn-ghost btn-sm" id="dismissDraftBtn" style="padding:3px 7px;font-size:0.72rem">✕</button>
+        </div>
+      </div>
+
+      <div class="viewport-selection-bar hidden" id="selectionBar">
+        <strong id="selName" class="text-cyan">Component</strong>
+        <button class="btn btn-secondary btn-sm" id="rotateSelBtn" style="padding:4px 9px;font-size:0.74rem">↻ Rotate 45°</button>
+        <button class="btn btn-danger btn-sm" id="deleteSelBtn" style="padding:4px 9px;font-size:0.74rem">Delete</button>
+      </div>
+    </section>
+
+    <!-- Right Panel: Multimeter, Oscilloscope & Guided Steps -->
+    <aside class="lab-panel lab-panel-right" id="rightPanel">
+      <div class="lab-panel-header">
+        <h4>Measurements &amp; Guide</h4>
+        <span class="badge badge-cyan" id="simStateBadge" style="font-size:0.64rem">IDLE</span>
+      </div>
+      <div class="lab-panel-scroll">
+        <!-- Digital Multimeter -->
+        <div class="meter-grid">
+          <div class="meter-box">
+            <div class="meter-label">Voltage (V)</div>
+            <div class="meter-val" id="readVoltage">0.00 V</div>
+          </div>
+          <div class="meter-box">
+            <div class="meter-label">Current (mA)</div>
+            <div class="meter-val amber" id="readCurrent">0.0 mA</div>
+          </div>
+          <div class="meter-box" style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center">
+            <span class="meter-label">Equivalent Resistance</span>
+            <span class="mono text-emerald" style="font-size:0.95rem;font-weight:700" id="readResistance">0 Ω</span>
+          </div>
+        </div>
+
+        <!-- Simulation Output Message -->
+        <div class="alert alert-info" id="simMessageBox" style="font-size:0.76rem;padding:9px 11px">
+          Place components and wire connections, then click <strong>Run</strong> to simulate.
+        </div>
+
+        <!-- Oscilloscope (Chart.js) -->
+        <div class="scope-card">
+          <div class="scope-head">
+            <span>DIGITAL OSCILLOSCOPE</span>
+            <span style="color:#fcd34d">CH1: Vin &nbsp;<span style="color:#00e5ff">CH2: Vout</span></span>
+          </div>
+          <div class="scope-canvas-wrap">
+            <canvas id="scopeCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Guided Experiment Progress -->
+        <div class="guide-box" id="guideContainer">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span style="font-size:0.7rem;text-transform:uppercase;color:var(--cyan);font-family:var(--font-mono)">Experiment Guide</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--emerald)" id="guidePct">0%</span>
+          </div>
+          <div class="progress-track" style="margin-bottom:8px"><div class="progress-fill" id="guideBar" style="width:0%"></div></div>
+          <div id="guideStepsList">
+            <p class="text-muted" style="font-size:0.75rem">Select any of the 20 experiments from the top dropdown for step-by-step wiring guidance and glowing terminal highlights.</p>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <button class="btn btn-outline btn-sm hidden" id="autoWireBtn" style="flex:1;font-size:0.72rem;padding:5px 8px">Auto-Wire Next Step</button>
+          </div>
+        </div>
+
+        <!-- Student Notes -->
+        <div class="field">
+          <label style="font-size:0.72rem">Lab Observation Notes</label>
+          <textarea id="labNotes" class="textarea" rows="3" placeholder="Record voltage readings, observations, or remarks..." style="font-size:0.78rem;padding:8px 10px"></textarea>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Bottom Action Toolbar -->
+  <footer class="lab-toolbar">
+    <div class="toolbar-group">
+      <button class="btn btn-success btn-sm" id="runSimBtn">▶ Run</button>
+      <button class="btn btn-danger btn-sm" id="stopSimBtn" disabled>■ Stop</button>
+      <button class="btn btn-primary btn-sm" id="saveProjectBtn">💾 Save</button>
+      <button class="btn btn-secondary btn-sm" id="resetLabBtn">↺ Reset</button>
+    </div>
+
+    <div class="toolbar-group" title="Select Jumper Wire Color">
+      <span style="font-size:0.74rem;color:var(--text-muted);margin-right:2px">Wire:</span>
+      <div id="wireColorSwatches" style="display:flex;gap:5px;align-items:center"></div>
+    </div>
+
+    <div class="toolbar-group">
+      <button class="btn btn-secondary btn-sm" id="undoBtn" title="Undo (Ctrl+Z)">↶ Undo</button>
+      <button class="btn btn-secondary btn-sm" id="redoBtn" title="Redo (Ctrl+Y)">↷ Redo</button>
+      <button class="btn btn-secondary btn-sm" id="zoomInBtn" title="Zoom In">＋</button>
+      <button class="btn btn-secondary btn-sm" id="zoomOutBtn" title="Zoom Out">－</button>
+    </div>
+  </footer>
+
+  <!-- Save Project Modal -->
+  <div class="modal-backdrop" id="saveModal">
+    <div class="modal" style="max-width:460px">
+      <div class="modal-header">
+        <h3>Save Circuit Project</h3>
+        <button class="btn-icon btn-ghost" id="closeSaveModal">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:14px">
+        <div class="field">
+          <label for="saveProjName">Project Name</label>
+          <input id="saveProjName" class="input" placeholder="e.g., Bridge Rectifier Lab Run #1" />
+        </div>
+        <div class="field">
+          <label for="saveProjStatus">Completion Status</label>
+          <select id="saveProjStatus" class="select">
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="alert alert-info" id="saveStorageNote" style="font-size:0.8rem"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" id="cancelSaveModal">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="confirmSaveBtn">Save Project</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/lab3d.js"></script>
+</body>
+</html>

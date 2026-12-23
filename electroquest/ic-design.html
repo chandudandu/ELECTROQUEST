@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IC Design & Virtual Silicon Fabrication Lab — ElectroQuest</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/ic-design.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="circuit-bg"></div>
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="sidebarOpenBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="topbar-title">IC Design &amp; Virtual Fabrication Lab</span>
+        </div>
+        <div class="topbar-right">
+          <span class="sync-pill local" id="icSyncPill"><span class="sync-dot"></span><span class="sync-text">Autosave ready</span></span>
+          <button class="btn btn-primary btn-sm" id="saveIcBtn">💾 Save IC Design</button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="ic-tabs">
+          <button class="ic-tab-btn active" data-panel="designer">1. Digital Logic &amp; IC Designer</button>
+          <button class="ic-tab-btn" data-panel="fab">2. Virtual Silicon Fabrication (7 Stages)</button>
+        </div>
+
+        <!-- TAB 1: Digital Logic Designer -->
+        <section id="panel-designer">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-secondary btn-sm" id="presetHalfAdderBtn">Load Half Adder</button>
+              <button class="btn btn-secondary btn-sm" id="presetNandBtn">Load NAND Gate</button>
+              <button class="btn btn-danger btn-sm" id="clearIcBtn">Clear Canvas</button>
+            </div>
+            <span class="text-muted" style="font-size:0.8rem">Tip: Click an <strong class="text-cyan">output dot (right)</strong> then an <strong class="text-cyan">input dot (left)</strong> to wire gates.</span>
+          </div>
+
+          <div class="ic-grid">
+            <!-- Gate Palette -->
+            <div class="glass-card gate-palette">
+              <div style="font-size:0.72rem;font-family:var(--font-mono);color:var(--cyan);text-transform:uppercase;margin-bottom:4px">Logic Blocks</div>
+              <button class="gate-btn" data-add="INPUT">Input Switch <span class="mono">0 / 1</span></button>
+              <button class="gate-btn" data-add="OUTPUT">Output LED <span class="mono">Y</span></button>
+              <button class="gate-btn" data-add="AND">AND Gate <span class="mono">A·B</span></button>
+              <button class="gate-btn" data-add="OR">OR Gate <span class="mono">A+B</span></button>
+              <button class="gate-btn" data-add="NOT">NOT Inverter <span class="mono">A′</span></button>
+              <button class="gate-btn" data-add="NAND">NAND Gate <span class="mono">(A·B)′</span></button>
+              <button class="gate-btn" data-add="NOR">NOR Gate <span class="mono">(A+B)′</span></button>
+              <button class="gate-btn" data-add="XOR">XOR Gate <span class="mono">A⊕B</span></button>
+              <button class="gate-btn" data-add="XNOR">XNOR Gate <span class="mono">(A⊕B)′</span></button>
+            </div>
+
+            <!-- Interactive Workspace -->
+            <div class="ic-canvas-wrap" id="icCanvas">
+              <svg class="ic-wire-svg" id="icWireSvg"></svg>
+            </div>
+
+            <!-- Truth Table Panel -->
+            <div class="glass-card truth-panel">
+              <div class="panel-header" style="margin-bottom:10px">
+                <h4 style="font-size:0.9rem;color:var(--cyan)">Live Truth Table</h4>
+                <button class="btn btn-outline btn-sm" id="genTruthBtn" style="padding:4px 9px;font-size:0.72rem">Refresh</button>
+              </div>
+              <div id="truthTableHost" class="text-muted" style="font-size:0.8rem">
+                Place at least one INPUT and one OUTPUT block to generate the Boolean truth table automatically.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Educational 7-Stage Virtual IC Fabrication -->
+        <section id="panel-fab" class="hidden">
+          <div class="alert alert-info" style="margin-bottom:16px">
+            <strong>Educational Digital Simulation:</strong> This interactive 7-stage walkthrough visualizes how digital logic circuits become packaged silicon chips inside a semiconductor fab. It is a conceptual learning model and not actual physical fabrication.
+          </div>
+
+          <div class="fab-stepper" id="fabStepper">
+            <button class="fab-step-btn active" data-stage="0">1. Logic Design</button>
+            <button class="fab-step-btn" data-stage="1">2. Gate Netlist</button>
+            <button class="fab-step-btn" data-stage="2">3. CMOS Layout</button>
+            <button class="fab-step-btn" data-stage="3">4. Silicon Wafer</button>
+            <button class="fab-step-btn" data-stage="4">5. Photolithography</button>
+            <button class="fab-step-btn" data-stage="5">6. Layer Stack</button>
+            <button class="fab-step-btn" data-stage="6">7. 3D IC Chip</button>
+          </div>
+
+          <div class="fab-stage-grid">
+            <div class="glass-card fab-visual" id="fabVisualHost"></div>
+            <div class="glass-card panel" id="fabInfoHost"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/ic-design.js"></script>
+</body>
+</html>

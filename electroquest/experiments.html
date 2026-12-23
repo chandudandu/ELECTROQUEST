@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practical Experiments Library — ElectroQuest</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/experiments.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="circuit-bg"></div>
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="sidebarOpenBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="topbar-title">Practical Experiments (20)</span>
+        </div>
+        <div class="topbar-right">
+          <span class="badge badge-emerald" id="expCountBadge">20 Labs</span>
+          <a href="practice-lab.html" class="btn btn-primary btn-sm">Open 3D Lab</a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="filter-toolbar">
+          <div class="search-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+              <input id="expSearch" class="input" type="search" placeholder="Search rectifier, 555 timer, op-amp, adder, Arduino, LED..." />
+            </div>
+            <select id="expDifficulty" class="select" style="max-width:190px">
+              <option value="All">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+            </select>
+          </div>
+          <div class="chip-scroll" id="expCategoryChips"></div>
+        </div>
+
+        <div class="exp-grid" id="experimentsGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Experiment Detail Modal -->
+  <div class="modal-backdrop" id="expDetailModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-cyan" id="expMdBadge">Experiment #01</span>
+          <h3 id="expMdTitle" style="margin-top:6px">Experiment Title</h3>
+        </div>
+        <button class="btn-icon btn-ghost" id="closeExpModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="expModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" id="closeExpModalFooter">Close</button>
+        <a id="practiceLaunchBtn" href="practice-lab.html" class="btn btn-primary">
+          ⚡ Practice in 3D Virtual Lab
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/experiments.js"></script>
+</body>
+</html>

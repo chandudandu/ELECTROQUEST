@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electronic Components Library — ElectroQuest</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="circuit-bg"></div>
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="sidebarOpenBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="topbar-title">Components Library</span>
+        </div>
+        <div class="topbar-right">
+          <span class="badge badge-cyan" id="compCountBadge">29 Categories</span>
+          <a href="practice-lab.html" class="btn btn-primary btn-sm">3D Practice Lab</a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="filter-toolbar">
+          <div class="search-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+              <input id="compSearch" class="input" type="search" placeholder="Search resistors, MOSFET, NE555, Arduino Uno, ESP32, sensors..." />
+            </div>
+            <select id="compCategorySelect" class="select" style="max-width:240px"></select>
+          </div>
+          <div class="chip-scroll" id="categoryChips"></div>
+        </div>
+
+        <div class="comp-grid" id="componentsGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Component Detail Modal -->
+  <div class="modal-backdrop" id="compDetailModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-cyan" id="mdCat">Category</span>
+          <h3 id="mdTitle" style="margin-top:6px">Component Name</h3>
+        </div>
+        <button class="btn-icon btn-ghost" id="closeCompModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="compModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" id="closeCompModalFooter">Close</button>
+        <a href="practice-lab.html" class="btn btn-primary btn-sm">Try in 3D Practice Lab →</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/components.js"></script>
+</body>
+</html>

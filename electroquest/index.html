@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroQuest — Electronics Learning & Virtual 3D Practical Lab</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="circuit-bg"></div>
+
+  <!-- Navigation -->
+  <header class="site-nav">
+    <div class="container site-nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/icons/logo.svg" alt="ElectroQuest" />
+        <span>ElectroQuest</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="components.html">Components</a>
+        <a href="experiments.html">Experiments</a>
+        <a href="practice-lab.html">3D Practice Lab</a>
+        <a href="ic-design.html">IC Design Lab</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm btn-hide-mobile" id="navAuthLink">Sign In</a>
+        <a href="login.html?tab=register" class="btn btn-primary btn-sm" id="navCtaBtn">Get Started</a>
+        <button class="nav-mobile-toggle" id="navMobileToggle" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="fade-up">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          Virtual 3D Electronics Workbench &bull; ECE / EEE Platform
+        </div>
+        <h1>Explore Electronics. <span class="text-gradient">Build Circuits.</span> Master Technology.</h1>
+        <p class="lead">
+          ElectroQuest brings college electronics laboratories into an interactive 3D browser workbench.
+          Study real components, wire live breadboard circuits, inspect oscilloscope waveforms,
+          design digital ICs, and save every experiment securely to the cloud.
+        </p>
+        <div class="hero-cta">
+          <a href="login.html?tab=register" class="btn btn-primary btn-lg">
+            Get Started
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="components.html" class="btn btn-outline btn-lg">Explore Components</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num text-cyan">29+</div>
+            <div class="hero-stat-label">Component Categories</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">20</div>
+            <div class="hero-stat-label">Guided Lab Experiments</div>
+          </div>
+          <div>
+            <div class="hero-stat-num text-blue">3D + IC</div>
+            <div class="hero-stat-label">Interactive Virtual Labs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual fade-up" style="animation-delay:0.12s">
+        <div class="float-chip fc-1">
+          <img src="assets/images/comp-resistor.jpg" alt="Resistor" />
+          <div>
+            <div class="fc-title">220Ω Resistor</div>
+            <div class="fc-sub">V = I × R &bull; 1/4W</div>
+          </div>
+        </div>
+        <div class="float-chip fc-2">
+          <img src="assets/images/comp-capacitor.jpg" alt="Capacitor" />
+          <div>
+            <div class="fc-title">470µF Capacitor</div>
+            <div class="fc-sub">Filter &amp; Timing</div>
+          </div>
+        </div>
+        <div class="float-chip fc-3">
+          <img src="assets/images/comp-inductor.jpg" alt="Inductor" />
+          <div>
+            <div class="fc-title">Toroid Inductor</div>
+            <div class="fc-sub">Magnetic Flux</div>
+          </div>
+        </div>
+        <div class="float-chip fc-4">
+          <img src="assets/images/comp-diode.jpg" alt="1N4007 Diode" />
+          <div>
+            <div class="fc-title">1N4007 Diode</div>
+            <div class="fc-sub">Vf ≈ 0.7V &bull; 1000V</div>
+          </div>
+        </div>
+
+        <div class="hero-main-frame">
+          <img src="assets/images/hero-lab.jpg" alt="ElectroQuest 3D Virtual Electronics Workbench" />
+          <div class="hero-main-overlay">
+            <div>
+              <div class="badge badge-cyan" style="margin-bottom:6px">Live Three.js Engine</div>
+              <div style="font-weight:600;font-size:0.98rem">Interactive Wooden Bench &amp; Scope</div>
+            </div>
+            <a href="practice-lab.html" class="btn btn-primary btn-sm">Open Lab</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-blue">Platform Capabilities</span>
+        <h2>Built for Real <span class="text-gradient">Electronics Engineering</span></h2>
+        <p>Everything ECE, EEE, and Electrical students need to bridge classroom theory and hands-on practical labs.</p>
+      </div>
+      <div class="features-grid">
+        <div class="glass-card feature-card interactive">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5M12 22V12"/></svg>
+          </div>
+          <h3>3D Virtual Electronics Lab</h3>
+          <p>Wooden workbench powered by Three.js with breadboard, Arduino Uno, ICs, resistors, LEDs, diodes, transistors, motors, real wire routing, and orbit controls.</p>
+        </div>
+        <div class="glass-card feature-card interactive">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Circuit Simulation &amp; Scope</h3>
+          <p>Electrical validation engine computing voltage, current, LED behavior, rectifiers, 555 timers, op-amps, and logic gates with live Chart.js oscilloscope graphs.</p>
+        </div>
+        <div class="glass-card feature-card interactive">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+          </div>
+          <h3>IC Design &amp; Fabrication Lab</h3>
+          <p>Place digital logic gates, connect wires, auto-generate truth tables, package custom ICs, and explore a 7-stage virtual silicon wafer &amp; photolithography process.</p>
+        </div>
+        <div class="glass-card feature-card interactive">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+          </div>
+          <h3>Autosave &amp; Crash Recovery</h3>
+          <p>IndexedDB local autosave captures every component move, rotation, and wire connection automatically. Resume unfinished labs even after browser refreshes.</p>
+        </div>
+        <div class="glass-card feature-card interactive">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Secure Student Accounts</h3>
+          <p>Real Firebase Authentication (Email/Password &amp; Google Sign-In) paired with per-user Firestore security rules so your projects stay private across sessions.</p>
+        </div>
+        <div class="glass-card feature-card interactive">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3>20 Complete Practical Manuals</h3>
+          <p>Clear college-ready guides covering aim, theory, SVG circuit schematics, pin connections, observation tables, formulas, precautions, and one-click 3D lab launch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Components Showcase -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-cyan">Components Library</span>
+        <h2>Authentic Hardware Reference</h2>
+        <p>29 organized component categories with genuine photos, SVG symbols, pinouts, working principles, and example circuits.</p>
+      </div>
+      <div class="showcase-grid">
+        <a href="components.html?cat=Resistors" class="glass-card showcase-card interactive">
+          <div class="showcase-img"><img src="assets/images/comp-resistor.jpg" alt="Resistors" /></div>
+          <div class="showcase-body">
+            <span class="badge badge-cyan" style="align-self:flex-start">Passive</span>
+            <h4>Carbon Film Resistors</h4>
+            <p>Color-coded axial resistors for current limiting, biasing, and voltage division.</p>
+          </div>
+        </a>
+        <a href="components.html?cat=Capacitors" class="glass-card showcase-card interactive">
+          <div class="showcase-img"><img src="assets/images/comp-capacitor.jpg" alt="Capacitors" /></div>
+          <div class="showcase-body">
+            <span class="badge badge-blue" style="align-self:flex-start">Passive</span>
+            <h4>Electrolytic &amp; Ceramic Caps</h4>
+            <p>Energy storage, rectifier ripple filtering, AC coupling, and RC timing.</p>
+          </div>
+        </a>
+        <a href="components.html?cat=Inductors" class="glass-card showcase-card interactive">
+          <div class="showcase-img"><img src="assets/images/comp-inductor.jpg" alt="Inductors" /></div>
+          <div class="showcase-body">
+            <span class="badge badge-violet" style="align-self:flex-start">Magnetic</span>
+            <h4>Toroidal &amp; Drum Inductors</h4>
+            <p>Ferrite-core coils for SMPS chokes, LC filters, and EMI suppression.</p>
+          </div>
+        </a>
+        <a href="components.html?cat=Diodes" class="glass-card showcase-card interactive">
+          <div class="showcase-img"><img src="assets/images/comp-diode.jpg" alt="Diodes" /></div>
+          <div class="showcase-body">
+            <span class="badge badge-emerald" style="align-self:flex-start">Semiconductor</span>
+            <h4>PN &amp; Signal Diodes</h4>
+            <p>1N4007 rectifiers and fast switching diodes for AC-to-DC conversion.</p>
+          </div>
+        </a>
+      </div>
+      <div style="text-align:center;margin-top:32px">
+        <a href="components.html" class="btn btn-secondary">Browse All 29 Component Categories →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Virtual Lab Showcase -->
+  <section class="section">
+    <div class="container">
+      <div class="glass-card lab-showcase">
+        <div class="lab-showcase-media">
+          <img src="assets/images/hero-lab.jpg" alt="3D Virtual Electronics Workbench" />
+        </div>
+        <div>
+          <span class="badge badge-cyan">Interactive 3D Practical Lab</span>
+          <h2 style="font-size:2.1rem;margin:14px 0 12px">Wire Real Circuits on a 3D Workbench</h2>
+          <p class="text-muted">Drag components onto a realistic wooden table, click terminal-to-terminal to route colored jumper wires, verify missing or incorrect connections, and inspect live multimeter &amp; oscilloscope telemetry.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Guided terminal highlighting for every supported experiment</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Undo, Redo, Rotate, Move, Delete &amp; multi-color wire system</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Honest circuit validation (no fabricated outputs for invalid circuits)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Automatic IndexedDB recovery + Firestore cloud project saving</li>
+          </ul>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a href="practice-lab.html" class="btn btn-primary">Launch 3D Practice Lab</a>
+            <a href="ic-design.html" class="btn btn-secondary">Try IC Design Lab</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiments Showcase -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-emerald">Practical Curriculum</span>
+        <h2>20 Essential College Experiments</h2>
+        <p>From LED blinking and bridge rectifiers to 555 timers, op-amps, adders, and Arduino interfacing.</p>
+      </div>
+      <div class="showcase-grid">
+        <a href="experiments.html?id=led-blink" class="glass-card showcase-card interactive">
+          <div class="showcase-body">
+            <span class="badge badge-cyan" style="align-self:flex-start">Exp #01</span>
+            <h4>LED Blinking Circuit</h4>
+            <p>Verify Ohm's law, forward voltage drop, and series current limiting.</p>
+          </div>
+        </a>
+        <a href="experiments.html?id=bridge-rectifier" class="glass-card showcase-card interactive">
+          <div class="showcase-body">
+            <span class="badge badge-blue" style="align-self:flex-start">Exp #04</span>
+            <h4>Bridge Rectifier</h4>
+            <p>Analyze 4-diode full-wave rectification, ripple factor, and capacitor filtering.</p>
+          </div>
+        </a>
+        <a href="experiments.html?id=timer-555-blink" class="glass-card showcase-card interactive">
+          <div class="showcase-body">
+            <span class="badge badge-amber" style="align-self:flex-start">Exp #10</span>
+            <h4>555 Timer Astable Blinker</h4>
+            <p>Generate square waves and calculate oscillation frequency &amp; duty cycle.</p>
+          </div>
+        </a>
+        <a href="experiments.html?id=opamp-inv" class="glass-card showcase-card interactive">
+          <div class="showcase-body">
+            <span class="badge badge-violet" style="align-self:flex-start">Exp #15</span>
+            <h4>Op-Amp Inverting Amp</h4>
+            <p>Measure LM741 closed-loop voltage gain (−Rf / Rin) and 180° phase shift.</p>
+          </div>
+        </a>
+      </div>
+      <div style="text-align:center;margin-top:32px">
+        <a href="experiments.html" class="btn btn-outline">View All 20 Practical Experiments →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Ready to Power Up Your Virtual Bench?</h2>
+        <p>Create your student account to track completed experiments, explore components, and save 3D circuits &amp; IC designs across sessions.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <a href="login.html?tab=register" class="btn btn-primary btn-lg">Create Student Account</a>
+          <a href="practice-lab.html" class="btn btn-secondary btn-lg">Open 3D Workbench</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom:14px">
+            <img src="assets/icons/logo.svg" alt="ElectroQuest" />
+            <span>ElectroQuest</span>
+          </a>
+          <p class="text-muted" style="font-size:0.86rem;max-width:300px">
+            An interactive electronics learning and virtual 3D practical lab platform engineered for ECE, EEE, and Electrical Engineering students.
+          </p>
+        </div>
+        <div>
+          <h5>Learning</h5>
+          <ul>
+            <li><a href="components.html">Components Library</a></li>
+            <li><a href="experiments.html">Practical Experiments</a></li>
+            <li><a href="ic-design.html">IC Design &amp; Fabrication</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Workspace</h5>
+          <ul>
+            <li><a href="dashboard.html">Student Dashboard</a></li>
+            <li><a href="practice-lab.html">3D Practice Lab</a></li>
+            <li><a href="projects.html">My Projects</a></li>
+            <li><a href="history.html">Experiment History</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Account</h5>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="login.html?tab=register">Register</a></li>
+            <li><a href="profile.html">Account Settings</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ElectroQuest &mdash; Virtual Electronics Learning Platform</span>
+        <span class="mono" style="font-size:0.76rem">Three.js &bull; Chart.js &bull; Firebase &bull; IndexedDB</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initPublicNav } from './js/app.js';
+    import { subscribeAuthState } from './js/auth.js';
+
+    initPublicNav();
+    subscribeAuthState((user) => {
+      const authLink = document.getElementById('navAuthLink');
+      const ctaBtn = document.getElementById('navCtaBtn');
+      if (user) {
+        if (authLink) {
+          authLink.textContent = 'Dashboard';
+          authLink.href = 'dashboard.html';
+        }
+        if (ctaBtn) {
+          ctaBtn.textContent = 'Open 3D Lab';
+          ctaBtn.href = 'practice-lab.html';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

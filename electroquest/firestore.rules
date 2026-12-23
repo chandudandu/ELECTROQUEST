@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// ElectroQuest Firebase Firestore Security Rules
+// Deploy with: firebase deploy --only firestore:rules
+// Or paste directly into Firebase Console -> Firestore Database -> Rules
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Student profile document
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && !('password' in request.resource.data)
+        && !('passwordHash' in request.resource.data);
+      allow update: if isOwner(userId)
+        && (!('uid' in request.resource.data) || request.resource.data.uid == userId)
+        && !('password' in request.resource.data)
+        && !('passwordHash' in request.resource.data);
+      allow delete: if isOwner(userId);
+
+      // Saved circuit & lab projects
+      match /projects/{projectId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.ownerId == userId
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 160;
+      }
+
+      // Experiment history logs
+      match /history/{historyId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.ownerId == userId;
+      }
+
+      // Saved digital IC designs
+      match /icDesigns/{designId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.ownerId == userId
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 160;
+      }
+
+      // Active autosave draft state (for cross-device recovery)
+      match /drafts/{draftId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Component exploration progress
+      match /progress/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Deny all other collections by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
